@@ -87,7 +87,7 @@ class VoucherPayment extends EcommercePayment
         $this->Amount->Amount = min($amount, $voucherAmount);
         $this->write();
 
-        // Intentional: we return a "failure" so ecommerce does NOT mark the order paid
+        // Intentional: we return a "pending" so ecommerce does NOT mark the order paid
         // or redirect to a success page. The payment sits at PENDING until the sales
         // team manually verifies the voucher. The post_sale_message is shown to the
         // customer to explain this.
