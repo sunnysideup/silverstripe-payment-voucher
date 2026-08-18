@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\PaymentVoucher;
 
+use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\Forms\CurrencyField;
 use SilverStripe\Forms\DateField;
 use SilverStripe\Forms\FieldList;
@@ -33,10 +34,7 @@ class VoucherPayment extends EcommercePayment
     ];
 
     private static string $post_sale_message = 'Thanks, the sales team will verify the voucher status and contact you to confirm.';
-    private static string $pre_sale_message = '
-        Please enter the details of your gift voucher below and then submit the order.
-        We cannot process your voucher in real-time just yet, so our sales team will verify the status and contact you directly to confirm.
-    ';
+    private static string $pre_sale_message = '<p>Please enter the details of your gift voucher below and then submit the order.</p><p>We cannot process your voucher in real-time just yet, so our sales team will verify the status and contact you directly to confirm.</p>';
 
     public function processPayment($data, Form $form)
     {
@@ -97,12 +95,14 @@ class VoucherPayment extends EcommercePayment
     public function getPaymentFormFields($amount = 0, ?Order $order = null): FieldList
     {
         $note = EcommerceConfig::inst()->VoucherPaymentNote;
-        if (!$note) {
+        if (! $note) {
             $note = $this->config()->get('pre_sale_message');
         }
+        $note = DBField::create_field('HTMLText', $note)->forTemplate();
+
         return new FieldList(
             new LiteralField('Gift_Voucher', '<h3>Gift Voucher</h3>'),
-            LiteralField::create('Gift_Voucher_Details', '<p class="active-only">' . $note . '</p>'),
+            LiteralField::create('Gift_Voucher_Details', '<div class="active-only">' . $note . '</div>'),
             CurrencyField::create('VoucherAmount', 'Amount To Redeem (' . EcommercePayment::site_currency() . ')')
                 ->setAttribute('min', 0)
                 ->setAttribute('type', 'number')

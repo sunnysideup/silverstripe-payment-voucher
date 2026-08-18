@@ -1,1 +1,8 @@
 # see https://docs.silverstripe.org/en/developer_guides/configuration/configuration/
+
+---
+Name: payment-voucher-config
+---
+Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig:
+  extensions:
+    - Sunnysideup\PaymentVoucher\EcommerceConfigExtension
