@@ -1,44 +1,44 @@
 {
-    "name": "sunnysideup/payment-voucher",
-    "description": "Allow payment by voucher for e-commerce applications",
-    "type": "silverstripe-vendormodule",
-    "keywords": [
-        "payment",
-        "ecommerce",
-        "voucher",
-        "gift certificate",
-        "token",
-        "coupon",
-        "e-commerce"
-    ],
-    "license": "BSD-3-Clause",
-    "require": {
-        "silverstripe/framework": "^5.0"
-    },
-    "require-dev": {},
-    "autoload": {
-        "psr-4": {
-            "Sunnysideup\\PaymentVoucher\\": "src/"
-        }
-    },
-    "extra": {
-        "expose": [
-            "client/dist"
-        ]
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
-    "bin": [],
-    "authors": [
-        {
-            "name": "Nicolaas Thiemen Francken",
-            "email": "modules@sunnysideup.co.nz",
-            "role": "lead developer"
-        },
-        {
-            "name": "Siôn Grabham-Madden",
-            "email": "modules@sunnysideup.co.nz",
-            "role": "lead developer"
-        }
+  "name": "sunnysideup/payment-voucher",
+  "description": "Allow payment by voucher for e-commerce applications",
+  "type": "silverstripe-vendormodule",
+  "keywords": [
+    "payment",
+    "ecommerce",
+    "voucher",
+    "gift certificate",
+    "token",
+    "coupon",
+    "e-commerce"
+  ],
+  "license": "BSD-3-Clause",
+  "require": {
+    "silverstripe/framework": "^6.0"
+  },
+  "require-dev": {},
+  "autoload": {
+    "psr-4": {
+      "Sunnysideup\\PaymentVoucher\\": "src/"
+    }
+  },
+  "extra": {
+    "expose": [
+      "client/dist"
     ]
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "bin": [],
+  "authors": [
+    {
+      "name": "Nicolaas Thiemen Francken",
+      "email": "modules@sunnysideup.co.nz",
+      "role": "lead developer"
+    },
+    {
+      "name": "Siôn Grabham-Madden",
+      "email": "modules@sunnysideup.co.nz",
+      "role": "lead developer"
+    }
+  ]
 }

@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\PaymentVoucher;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\HeaderField;
 use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
-use SilverStripe\ORM\DataExtension;
 
-class EcommerceConfigExtension extends DataExtension
+class EcommerceConfigExtension extends Extension
 {
     private static $db = [
         'VoucherPaymentNote' => 'HTMLText',
